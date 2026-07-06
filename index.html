@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Unity WebGL Player | Sort2048 Five Slot Buffer</title>
+    <style>
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #231f20;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+      }
+
+      #unity-canvas {
+        display: block;
+        width: min(100vw, calc(100vh * 0.5625));
+        height: min(100vh, calc(100vw * 1.7777778));
+        width: min(100dvw, calc(100dvh * 0.5625));
+        height: min(100dvh, calc(100dvw * 1.7777778));
+        background: #231f20;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="unity-canvas" width="1080" height="1920" tabindex="-1"></canvas>
+    <script src="Build/soli_WEBGL.loader.js"></script>
+    <script>
+      createUnityInstance(document.querySelector("#unity-canvas"), {
+        dataUrl: "Build/soli_WEBGL.data",
+        frameworkUrl: "Build/soli_WEBGL.framework.js",
+        codeUrl: "Build/soli_WEBGL.wasm",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "Sort2048",
+        productName: "Sort2048 Five Slot Buffer",
+        productVersion: "0.1",
+        // matchWebGLToCanvasSize: false, // Uncomment this to separately control WebGL canvas render size and DOM element size.
+        // devicePixelRatio: 1, // Uncomment this to override low DPI rendering on high DPI displays.
+      });
+    </script>
+  </body>
+</html>
